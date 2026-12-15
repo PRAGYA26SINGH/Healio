@@ -1,10 +1,18 @@
 
+
+
 const express = require("express");
 const router = express.Router();
 
-const { registerPatient } = require("../controllers/authController");
+const {
+    registerPatient,
+    loginPatient
+} = require("../controllers/authController");
 
-// Patient registration route
+// Patient Registration
 router.post("/register", registerPatient);
+
+// Patient Login
+router.post("/login", loginPatient);
 
 module.exports = router;
