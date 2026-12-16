@@ -1,48 +1,31 @@
 
-
-
 const express = require("express");
 const cors = require("cors");
 
 const app = express();
 
-// ==========================================
 // IMPORT ROUTES
-// ==========================================
-
 const authRoutes = require("./routes/authRoutes");
 const medicalProfileRoutes = require("./routes/medicalProfileRoutes");
+const medicalRecordRoutes = require("./routes/medicalRecordRoutes");
 
-// Import authentication middleware
+// IMPORT AUTHENTICATION MIDDLEWARE
 const protect = require("./middleware/authMiddleware");
 
-
-// ==========================================
 // GLOBAL MIDDLEWARE
-// ==========================================
-
 app.use(cors());
 app.use(express.json());
 
-
-// ==========================================
-// 1. AUTHENTICATION ROUTES
-// ==========================================
-
+// AUTHENTICATION ROUTES
 app.use("/api/auth", authRoutes);
 
-
-// ==========================================
-// 2. MEDICAL PROFILE ROUTES
-// ==========================================
-
+// MEDICAL PROFILE ROUTES
 app.use("/api/medical-profile", medicalProfileRoutes);
 
+// MEDICAL RECORD ROUTES
+app.use("/api/medical-records", medicalRecordRoutes);
 
-// ==========================================
-// 3. PUBLIC TEST ROUTE
-// ==========================================
-
+// PUBLIC TEST ROUTE
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
@@ -50,11 +33,7 @@ app.get("/", (req, res) => {
     });
 });
 
-
-// ==========================================
-// 4. PROTECTED TEST ROUTE
-// ==========================================
-
+// PROTECTED TEST ROUTE
 app.get("/api/auth/protected", protect, (req, res) => {
     res.status(200).json({
         success: true,
@@ -63,9 +42,35 @@ app.get("/api/auth/protected", protect, (req, res) => {
     });
 });
 
+// GLOBAL ERROR HANDLER
+app.use((err, req, res, next) => {
+    console.error("Global error:", err.message);
 
-// ==========================================
-// EXPORT APPLICATION
-// ==========================================
+    if (err.name === "MulterError") {
+        if (err.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).json({
+                success: false,
+                message: "File is too large. Maximum allowed size is 10 MB."
+            });
+        }
+
+        return res.status(400).json({
+            success: false,
+            message: "File upload failed: " + err.message
+        });
+    }
+
+    if (err.message && err.message.includes("Only PDF")) {
+        return res.status(400).json({
+            success: false,
+            message: err.message
+        });
+    }
+
+    return res.status(500).json({
+        success: false,
+        message: "An unexpected server error occurred."
+    });
+});
 
 module.exports = app;
