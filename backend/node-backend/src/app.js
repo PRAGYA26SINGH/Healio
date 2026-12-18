@@ -8,6 +8,14 @@ const app = express();
 const authRoutes = require("./routes/authRoutes");
 const medicalProfileRoutes = require("./routes/medicalProfileRoutes");
 const medicalRecordRoutes = require("./routes/medicalRecordRoutes");
+const medicationRoutes = require("./routes/medicationRoutes");
+
+const fhirRoutes = require("./routes/fhirRoutes");
+const patientFHIRRoutes = require("./routes/patientFHIRRoutes");
+const documentReferenceFHIRRoutes = require("./routes/documentReferenceFHIRRoutes");
+const conditionFHIRRoutes = require("./routes/conditionFHIRRoutes");
+const observationRoutes = require("./routes/observationRoutes");
+const diagnosticReportRoutes = require("./routes/diagnosticReportRoutes");
 
 // IMPORT AUTHENTICATION MIDDLEWARE
 const protect = require("./middleware/authMiddleware");
@@ -15,6 +23,7 @@ const protect = require("./middleware/authMiddleware");
 // GLOBAL MIDDLEWARE
 app.use(cors());
 app.use(express.json());
+
 
 // AUTHENTICATION ROUTES
 app.use("/api/auth", authRoutes);
@@ -24,6 +33,17 @@ app.use("/api/medical-profile", medicalProfileRoutes);
 
 // MEDICAL RECORD ROUTES
 app.use("/api/medical-records", medicalRecordRoutes);
+app.use("/api/medications", medicationRoutes);
+
+// OBSERVATION ROUTES
+app.use("/api/observations", observationRoutes);
+
+// FHIR INTEROPERABILITY ROUTES
+app.use("/api/fhir", fhirRoutes);
+app.use("/api/fhir/patient", patientFHIRRoutes);
+app.use("/api/fhir/documents", documentReferenceFHIRRoutes);
+app.use("/api/fhir/conditions", conditionFHIRRoutes);
+app.use("/api/diagnostic-reports", diagnosticReportRoutes);
 
 // PUBLIC TEST ROUTE
 app.get("/", (req, res) => {

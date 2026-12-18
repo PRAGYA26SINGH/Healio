@@ -9,6 +9,16 @@ const medicalRecordSchema = new mongoose.Schema(
             ref: "User",
             required: true
         },
+        fhirDocumentReferenceId: {
+            type: String,
+            default: null,
+            index: true
+        },
+
+        fhirLastSyncedAt: {
+            type: Date,
+            default: null
+        },
 
         // Document title
         title: {

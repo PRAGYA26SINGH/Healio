@@ -10,6 +10,16 @@ const medicalProfileSchema = new mongoose.Schema(
             required: true,
             unique: true
         },
+        fhirPatientId: {
+           type: String,
+           default: null,
+           index: true
+       },
+
+        fhirLastSyncedAt: {
+           type: Date,
+           default: null
+        },
 
         // Basic medical information
         dateOfBirth: {
