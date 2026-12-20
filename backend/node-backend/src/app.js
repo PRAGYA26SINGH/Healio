@@ -6,6 +6,9 @@ const app = express();
 
 // IMPORT ROUTES
 const authRoutes = require("./routes/authRoutes");
+const hospitalRoutes = require("./routes/hospitalRoutes");
+const patientHospitalRoutes = require("./routes/patientHospitalRoutes");
+
 const medicalProfileRoutes = require("./routes/medicalProfileRoutes");
 const medicalRecordRoutes = require("./routes/medicalRecordRoutes");
 const medicationRoutes = require("./routes/medicationRoutes");
@@ -24,18 +27,23 @@ const protect = require("./middleware/authMiddleware");
 app.use(cors());
 app.use(express.json());
 
-
-// AUTHENTICATION ROUTES
+// PATIENT AUTHENTICATION ROUTES
 app.use("/api/auth", authRoutes);
+
+// HOSPITAL AUTHENTICATION ROUTES
+app.use("/api/hospitals", hospitalRoutes);
+
+// PATIENT-HOSPITAL ASSOCIATION ROUTES
+app.use("/api/patient-hospitals", patientHospitalRoutes);
 
 // MEDICAL PROFILE ROUTES
 app.use("/api/medical-profile", medicalProfileRoutes);
 
 // MEDICAL RECORD ROUTES
 app.use("/api/medical-records", medicalRecordRoutes);
+
 app.use("/api/medications", medicationRoutes);
 
-// OBSERVATION ROUTES
 app.use("/api/observations", observationRoutes);
 
 // FHIR INTEROPERABILITY ROUTES
