@@ -4,10 +4,8 @@ const jwt = require("jsonwebtoken");
 // Protect routes using JWT authentication
 const protect = (req, res, next) => {
     try {
-        // 1. Get Authorization header
         const authHeader = req.headers.authorization;
 
-        // 2. Check whether token exists
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
             return res.status(401).json({
                 success: false,
@@ -15,19 +13,15 @@ const protect = (req, res, next) => {
             });
         }
 
-        // 3. Extract token
         const token = authHeader.split(" ")[1];
 
-        // 4. Verify token
         const decoded = jwt.verify(
             token,
             process.env.JWT_SECRET
         );
 
-        // 5. Attach authenticated user information
         req.user = decoded;
 
-        // 6. Continue to the requested controller
         next();
 
     } catch (error) {
@@ -38,4 +32,20 @@ const protect = (req, res, next) => {
     }
 };
 
+// Restrict routes to specific authenticated roles
+const authorizeRoles = (...allowedRoles) => {
+    return (req, res, next) => {
+
+        if (!req.user || !allowedRoles.includes(req.user.role)) {
+            return res.status(403).json({
+                success: false,
+                message: "Access denied. You do not have permission to access this resource."
+            });
+        }
+
+        next();
+    };
+};
+
 module.exports = protect;
+module.exports.authorizeRoles = authorizeRoles;
