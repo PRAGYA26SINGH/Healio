@@ -8,6 +8,7 @@ const app = express();
 const authRoutes = require("./routes/authRoutes");
 const hospitalRoutes = require("./routes/hospitalRoutes");
 const patientHospitalRoutes = require("./routes/patientHospitalRoutes");
+const patientConsentRoutes = require("./routes/patientConsentRoutes");
 
 const medicalProfileRoutes = require("./routes/medicalProfileRoutes");
 const medicalRecordRoutes = require("./routes/medicalRecordRoutes");
@@ -35,6 +36,9 @@ app.use("/api/hospitals", hospitalRoutes);
 
 // PATIENT-HOSPITAL ASSOCIATION ROUTES
 app.use("/api/patient-hospitals", patientHospitalRoutes);
+
+// PATIENT CONSENT MANAGEMENT ROUTES
+app.use("/api/patient-consents", patientConsentRoutes);
 
 // MEDICAL PROFILE ROUTES
 app.use("/api/medical-profile", medicalProfileRoutes);
