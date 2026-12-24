@@ -1,0 +1,28 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Uploads and user data
+uploads/
+data/
+
+# Logs and test output
+*.log
+coverage/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
